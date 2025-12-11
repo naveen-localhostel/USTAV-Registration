@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pongal Cultural Fest Registration</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #faf3e0;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.15);
+        }
+        h2 {
+            text-align: center;
+            color: #b3541e;
+        }
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 15px;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        .btn {
+            margin-top: 20px;
+            width: 100%;
+            padding: 12px;
+            background: #b3541e;
+            color: white;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background: #7a320f;
+        }
+        .fee-box {
+            margin-top: 20px;
+            padding: 15px;
+            background: #fff4d3;
+            border-left: 5px solid #b3541e;
+            font-size: 18px;
+            display:none;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Pongal Cultural Fest Registration</h2>
+
+    <label>Name:</label>
+    <input type="text" id="name" required />
+
+    <label>College / Year:</label>
+    <input type="text" id="year" required />
+
+    <label>Events Participating (Fee auto-calculated)</label>
+    <select id="events" multiple size="5">
+        <option value="50">Classical/Folk Dance – ₹50</option>
+        <option value="40">Singing – ₹40</option>
+        <option value="30">Rangoli/Kolam – ₹30</option>
+        <option value="30">Mehendi – ₹30</option>
+        <option value="50">Fashion Show – ₹50</option>
+    </select>
+
+    <button class="btn" onclick="calculateFee()">Calculate Fee</button>
+
+    <div class="fee-box" id="feeBox"></div>
+</div>
+
+<script>
+function calculateFee() {
+    let eventList = document.getElementById("events");
+    let total = 0;
+
+    for (let option of eventList.options) {
+        if (option.selected) {
+            total += parseInt(option.value);
+        }
+    }
+
+    let box = document.getElementById("feeBox");
+    box.style.display = "block";
+    box.innerHTML = "Total Registration Fee: <strong>₹" + total + "</strong>";
+}
+</script>
+</body>
+</html>
